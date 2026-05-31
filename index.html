@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eagle-144 課程班聚公告討論版</title>
+  <meta name="description" content="Eagle-144 2026/6/6-6/7 享聚山境露營區兩天一夜班聚公告討論版。">
+  <meta name="theme-color" content="#1f8a70">
+  <style>
+    :root {
+      --bg: #f5f7f4;
+      --surface: #ffffff;
+      --surface-soft: #eef6f1;
+      --ink: #17211d;
+      --muted: #60706a;
+      --line: #d8e2dc;
+      --primary: #1f8a70;
+      --primary-dark: #12624f;
+      --accent: #e56b3f;
+      --blue: #3d75b6;
+      --yellow: #f2c14e;
+      --danger: #b2413a;
+      --shadow: 0 18px 42px rgba(33, 56, 47, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(31, 138, 112, 0.14), transparent 280px),
+        linear-gradient(135deg, rgba(242, 193, 78, 0.18), transparent 360px),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.75fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    .hero-main,
+    .panel,
+    .form-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 30px;
+      display: grid;
+      align-content: space-between;
+      min-height: 360px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.9)),
+        url("https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=1400&q=80") center/cover;
+      z-index: 0;
+    }
+
+    .hero-content,
+    .hero-actions {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #e7f4ed;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 660px;
+      margin: 14px 0 0;
+      color: #3d4d47;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button:hover { background: var(--primary-dark); }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: var(--line);
+    }
+
+    .button.secondary:hover { background: var(--surface-soft); }
+
+    .button.warning {
+      background: var(--accent);
+    }
+
+    .button.warning:hover {
+      background: #c95631;
+    }
+
+    .place-card {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .place-card h2,
+    .section h2,
+    .form-panel h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .place-name {
+      padding: 14px;
+      border-left: 5px solid var(--primary);
+      background: var(--surface-soft);
+      border-radius: 8px;
+    }
+
+    .place-name strong {
+      display: block;
+      font-size: 19px;
+    }
+
+    .place-name span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .quick-info {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+    }
+
+    .quick-info div {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quick-info dt {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .quick-info dd {
+      margin: 0;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 22px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      overflow-x: auto;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav a {
+      flex: 0 0 auto;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fff4df;
+      color: #7a4d00;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info-card {
+      min-height: 116px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .info-card p,
+    .info-card ul {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .day-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 8px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .day-title:first-child { margin-top: 0; }
+
+    .day-title span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .time-row {
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .time {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .event strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .event span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .activity {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .activity h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .activity p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .tools {
+      padding: 12px;
+      border-radius: 8px;
+      background: #f7faf8;
+    }
+
+    .tools strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .tools ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .notice-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .notice-list li {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .notice-list strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .notice-list span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form-panel {
+      margin-top: 18px;
+      padding: 24px;
+    }
+
+    .form-note {
+      margin: 6px 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      color: #2d3b36;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input,
+    select {
+      min-height: 44px;
+      padding: 8px 11px;
+    }
+
+    textarea {
+      min-height: 104px;
+      padding: 11px;
+      resize: vertical;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-weight: 600;
+    }
+
+    .choice input {
+      width: 18px;
+      height: 18px;
+      min-height: auto;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .output {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .reply-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .reply-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .reply-card pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f4f6f5;
+      color: #26332f;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .saved-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .saved-item {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .saved-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .saved-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    .empty {
+      padding: 14px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: min(420px, calc(100vw - 36px));
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #17211d;
+      color: #fff;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .activity {
+        grid-template-columns: 1fr;
+      }
+
+      .grid,
+      .notice-list,
+      .form-grid,
+      .choices {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        min-height: 330px;
+        padding: 22px;
+      }
+
+      .section,
+      .form-panel,
+      .place-card {
+        padding: 18px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .badge {
+        margin-top: 8px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: min(100% - 20px, 1120px);
+        padding-top: 10px;
+      }
+
+      .hero-main {
+        min-height: 360px;
+      }
+
+      .time-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .quick-info div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    @media print {
+      .nav,
+      .form-panel,
+      .hero-actions,
+      .toast {
+        display: none !important;
+      }
+
+      body { background: #fff; }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero-main,
+      .panel,
+      .form-panel {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <section class="hero-main">
+        <div class="hero-content">
+          <p class="eyebrow">公告討論版｜尚未定案</p>
+          <h1>Eagle-144 課程班聚</h1>
+          <p class="lead">預計安排兩天一夜班聚，讓大家帶著家人與小孩一起出來走走、放電、吃飯聊天，也趁這個機會好好敘舊。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#feedback">填寫意見</a>
+          <a class="button secondary" href="#schedule">查看行程</a>
+          <a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AB%E8%81%9A%E5%B1%B1%E5%A2%83%E9%9C%B2%E7%87%9F%E5%8D%80%20%E5%8D%97%E6%8A%95%E7%B8%A3%E5%9F%94%E9%87%8C%E9%8E%AE%E6%B0%B8%E8%B1%90%E8%B7%AF%2034-1%20%E8%99%9F" target="_blank" rel="noopener">開啟地圖</a>
+        </div>
+      </section>
+
+      <aside class="panel place-card" id="place">
+        <h2>地點資訊</h2>
+        <div class="place-name">
+          <strong>享聚山境露營區</strong>
+          <span>南投縣埔里鎮永豐路 34-1 號</span>
+        </div>
+        <dl class="quick-info">
+          <div>
+            <dt>日期</dt>
+            <dd>2026 年 6 月 6 日（週六）～ 6 月 7 日（週日）</dd>
+          </div>
+          <div>
+            <dt>人數</dt>
+            <dd>約 30 人，大人與小孩一起參加</dd>
+          </div>
+          <div>
+            <dt>住宿</dt>
+            <dd>營區現成帳篷，不需要自行搭帳篷</dd>
+          </div>
+          <div>
+            <dt>餐食</dt>
+            <dd>營區提供 6/6 晚餐、6/7 早餐</dd>
+          </div>
+        </dl>
+        <a class="button" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AB%E8%81%9A%E5%B1%B1%E5%A2%83%E9%9C%B2%E7%87%9F%E5%8D%80%20%E5%8D%97%E6%8A%95%E7%B8%A3%E5%9F%94%E9%87%8C%E9%8E%AE%E6%B0%B8%E8%B1%90%E8%B7%AF%2034-1%20%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a>
+      </aside>
+    </header>
+
+    <nav class="nav" aria-label="頁面導覽">
+      <a href="#overview">基本資訊</a>
+      <a href="#schedule">暫定行程</a>
+      <a href="#activities">團康活動</a>
+      <a href="#todo">討論事項</a>
+      <a href="#packing">攜帶物品</a>
+      <a href="#feedback">留言意見</a>
+    </nav>
+
+    <main>
+      <section class="panel section" id="overview">
+        <div class="section-head">
+          <div>
+            <h2>基本資訊</h2>
+            <p>這一版是提供同學討論用，確認後再整理正式通知。</p>
+          </div>
+          <span class="badge">討論版</span>
+        </div>
+        <div class="grid">
+          <article class="info-card">
+            <h3>活動日期</h3>
+            <p>2026 年 6 月 6 日（週六）到 6 月 7 日（週日）。</p>
+          </article>
+          <article class="info-card">
+            <h3>住宿方式</h3>
+            <p>營區提供現成帳篷。抵達後以報到、放行李、確認位置與熟悉環境為主。</p>
+          </article>
+          <article class="info-card">
+            <h3>餐食狀態</h3>
+            <p>6/6 晚餐與 6/7 早餐由營區提供；6/6 午餐與 6/7 午餐待討論。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel section" id="schedule">
+        <div class="section-head">
+          <div>
+            <h2>暫定行程</h2>
+            <p>時間可依現場狀況彈性微調，重點是輕鬆、好玩、安全。</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="day-title"><span>6/6</span>週六｜集結日</div>
+          <div class="time-row">
+            <div class="time">10:00 起</div>
+            <div class="event"><strong>陸續抵達</strong><span>報到、放行李、確認帳篷位置、熟悉營區環境。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">12:00–13:30</div>
+            <div class="event"><strong>午餐</strong><span>方式尚待討論：自理、共食、代訂便當或統一安排。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">14:00–15:15</div>
+            <div class="event"><strong>團康活動一：運水接力</strong><span>兩人三腳升級版，適合大人小孩一起玩。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">15:15–15:30</div>
+            <div class="event"><strong>中場休息</strong><span>擦乾換衣、補充水分。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">15:30–16:30</div>
+            <div class="event"><strong>團康活動二：矇眼水球對決</strong><span>場外隊友用聲音導航，製造笑點與照片畫面。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">16:30–18:30</div>
+            <div class="event"><strong>自由活動</strong><span>洗澡換衣、休息、陪孩子。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">18:30–20:00</div>
+            <div class="event"><strong>晚餐</strong><span>由露營區提供。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">20:00–21:00</div>
+            <div class="event"><strong>團康活動三：猴子吃香蕉</strong><span>輕鬆好笑，適合晚餐後接續活動。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">21:00–22:00</div>
+            <div class="event"><strong>Eagle-144 瘋狂慶生會</strong><span>蛋糕、壽星禮物與橋段待討論。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">22:00–22:30</div>
+            <div class="event"><strong>陪孩子準備休息</strong><span>開始降低音量。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">22:30 起</div>
+            <div class="event"><strong>大人深夜 Talk</strong><span>喝酒、聊天、敘舊，自由參與、自由散場。晚上 10:00 後請保持低音量。</span></div>
+          </div>
+
+          <div class="day-title"><span>6/7</span>週日｜輕鬆出遊日</div>
+          <div class="time-row">
+            <div class="time">07:30–09:00</div>
+            <div class="event"><strong>早餐與整理退場</strong><span>早餐由露營區提供，接著收拾行李。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">09:30–10:30</div>
+            <div class="event"><strong>埔里酒廠或周邊景點</strong><span>地點可再討論，原則上安排輕鬆、不趕路、適合大人小孩的地方。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">11:00–12:30</div>
+            <div class="event"><strong>埔里市區午餐</strong><span>可討論一起用餐，或各家庭自行安排。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">13:00 起</div>
+            <div class="event"><strong>彈性散場</strong><span>若大家還想續攤，可再安排桃米生態村、紙教堂或其他埔里周邊景點。</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section" id="activities">
+        <div class="section-head">
+          <div>
+            <h2>團康活動</h2>
+            <p>主持人已有人選，道具組與拍照紀錄可再分配。</p>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          <article class="activity">
+            <div>
+              <h3>活動一：兩人三腳升級版「運水接力」</h3>
+              <p>兩人一組綁腳，手拿紙杯裝水跑折返，回來後將水倒入隊伍寶特瓶中，限時內水量最多的隊伍獲勝。折返點需大喊指定口號後才能回程，雙手只能握杯身，不可封住杯口。</p>
+            </div>
+            <div class="tools">
+              <strong>需要道具</strong>
+              <ul>
+                <li>綁腳繩或魔鬼氈綁腳布帶</li>
+                <li>紙杯、寶特瓶或透明量杯</li>
+                <li>水桶</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="activity">
+            <div>
+              <h3>活動二：終極一擊「矇眼水球對決」</h3>
+              <p>兩隊各派一位代表矇眼，手持充氣軟棒或報紙捲，場外隊員用聲音指揮方向，目標是搶先擊破中間的氣球或水球。</p>
+            </div>
+            <div class="tools">
+              <strong>需要道具</strong>
+              <ul>
+                <li>眼罩</li>
+                <li>充氣軟棒或報紙捲</li>
+                <li>氣球或水球</li>
+                <li>安全範圍標示</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="activity">
+            <div>
+              <h3>活動三：猴子吃香蕉</h3>
+              <p>一次 6–8 位參與者，分成「猴子」與「飼養員」。飼養員矇眼，由猴子用口令指揮前進、後退、左轉、右轉，最後完成餵香蕉任務。</p>
+            </div>
+            <div class="tools">
+              <strong>需要道具</strong>
+              <ul>
+                <li>香蕉</li>
+                <li>椅子</li>
+                <li>眼罩</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel section" id="todo">
+        <div class="section-head">
+          <div>
+            <h2>需要大家討論的事項</h2>
+            <p>這些項目先收集意見，後續再定案。</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="info-card">
+            <h3>餐食安排</h3>
+            <ul>
+              <li>6/6 午餐：自理、共食、代訂便當或統一安排？</li>
+              <li>6/6 宵夜／下酒菜要不要準備？</li>
+              <li>6/7 午餐要一起吃，還是自由安排？</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h3>飲料與酒類</h3>
+            <ul>
+              <li>礦泉水、茶、果汁、汽水</li>
+              <li>啤酒、紅酒、威士忌或其他酒類</li>
+              <li>冰塊、保冷箱</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <h3>分工</h3>
+            <ul>
+              <li>道具採買</li>
+              <li>拍照紀錄</li>
+              <li>慶生組</li>
+              <li>採買與費用分攤方式</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel section" id="packing">
+        <div class="section-head">
+          <div>
+            <h2>攜帶物品與注意事項</h2>
+            <p>下午有水活動，請大家多準備一套換洗衣物。</p>
+          </div>
+        </div>
+        <ul class="notice-list">
+          <li><strong>換洗衣物</strong><span>下午有水活動，建議大人小孩都多帶一套衣服。</span></li>
+          <li><strong>毛巾與拖鞋</strong><span>活動後擦乾、洗澡與移動會比較方便。</span></li>
+          <li><strong>塑膠袋</strong><span>可裝濕衣物、髒衣物或臨時垃圾。</span></li>
+          <li><strong>防蚊與防曬</strong><span>露營區與戶外活動建議準備。</span></li>
+          <li><strong>小孩用品</strong><span>尿布、濕紙巾、水壺、常用藥品、小玩具或安撫物。</span></li>
+          <li><strong>雨天備案</strong><span>若遇下雨或場地不適合，團康活動改為室內或棚下版本。</span></li>
+          <li><strong>夜間音量</strong><span>露營區晚上 10:00 後為低音量時段，聊天喝酒請控制音量。</span></li>
+          <li><strong>飲酒安全</strong><span>喝酒請量力而為，並注意自身與同行家人的安全。</span></li>
+        </ul>
+      </section>
+
+      <section class="form-panel" id="feedback">
+        <h2>留言與意見回覆區</h2>
+        <p class="form-note">這是靜態討論頁，填寫後會暫存在目前瀏覽器。可以按「複製回覆文字」貼到 LINE 群組，或按「下載所有意見」整理給主辦人。</p>
+
+        <form id="feedbackForm" class="form-grid">
+          <div class="field">
+            <label for="name">姓名</label>
+            <input id="name" name="name" autocomplete="name" placeholder="例如：Ken" required>
+          </div>
+          <div class="field">
+            <label for="familyCount">參加人數</label>
+            <input id="familyCount" name="familyCount" placeholder="例如：2 大 1 小">
+          </div>
+          <div class="field">
+            <label for="lunchDay1">6/6 午餐建議</label>
+            <select id="lunchDay1" name="lunchDay1">
+              <option value="還沒想法">還沒想法</option>
+              <option value="各自吃完再到">各自吃完再到</option>
+              <option value="統一代訂便當">統一代訂便當</option>
+              <option value="現場簡單共食">現場簡單共食</option>
+              <option value="每戶帶一點分享">每戶帶一點分享</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lunchDay2">6/7 午餐建議</label>
+            <select id="lunchDay2" name="lunchDay2">
+              <option value="還沒想法">還沒想法</option>
+              <option value="一起吃埔里市區午餐">一起吃埔里市區午餐</option>
+              <option value="各家庭自由安排">各家庭自由安排</option>
+              <option value="看現場狀況決定">看現場狀況決定</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label>可以協助的項目</label>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="help" value="道具採買">道具採買</label>
+              <label class="choice"><input type="checkbox" name="help" value="飲料酒類採買">飲料酒類採買</label>
+              <label class="choice"><input type="checkbox" name="help" value="宵夜下酒菜">宵夜下酒菜</label>
+              <label class="choice"><input type="checkbox" name="help" value="拍照紀錄">拍照紀錄</label>
+              <label class="choice"><input type="checkbox" name="help" value="慶生蛋糕">慶生蛋糕</label>
+              <label class="choice"><input type="checkbox" name="help" value="費用整理">費用整理</label>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="shopping">建議準備的食物、飲料或酒</label>
+            <textarea id="shopping" name="shopping" placeholder="例如：啤酒一箱、冰塊、滷味、水果、小朋友點心..."></textarea>
+          </div>
+          <div class="field full">
+            <label for="comment">其他意見</label>
+            <textarea id="comment" name="comment" placeholder="行程、景點、時間、費用分攤、雨天備案都可以寫。"></textarea>
+          </div>
+        </form>
+
+        <div class="form-actions">
+          <button class="button" type="button" id="saveBtn">儲存這筆意見</button>
+          <button class="button secondary" type="button" id="copyBtn">複製回覆文字</button>
+          <button class="button secondary" type="button" id="downloadBtn">下載所有意見</button>
+          <button class="button warning" type="button" id="clearBtn">清除本機意見</button>
+        </div>
+
+        <div class="output">
+          <div class="reply-card">
+            <h3>可貼到 LINE 群組的回覆文字</h3>
+            <pre id="replyPreview">請先填寫上方欄位，這裡會自動產生回覆文字。</pre>
+          </div>
+          <div>
+            <h3>本機已儲存意見</h3>
+            <div id="savedList" class="saved-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <p class="footer">Eagle-144 課程班聚公告討論版｜本頁內容可再依同學意見調整</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "eagle144CampFeedback";
+
+    const form = document.querySelector("#feedbackForm");
+    const replyPreview = document.querySelector("#replyPreview");
+    const savedList = document.querySelector("#savedList");
+    const toast = document.querySelector("#toast");
+    const saveBtn = document.querySelector("#saveBtn");
+    const copyBtn = document.querySelector("#copyBtn");
+    const downloadBtn = document.querySelector("#downloadBtn");
+    const clearBtn = document.querySelector("#clearBtn");
+
+    function getFeedbackItems() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function setFeedbackItems(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function getFormData() {
+      const data = new FormData(form);
+      const help = data.getAll("help");
+
+      return {
+        name: String(data.get("name") || "").trim(),
+        familyCount: String(data.get("familyCount") || "").trim(),
+        lunchDay1: String(data.get("lunchDay1") || ""),
+        lunchDay2: String(data.get("lunchDay2") || ""),
+        help,
+        shopping: String(data.get("shopping") || "").trim(),
+        comment: String(data.get("comment") || "").trim(),
+        createdAt: new Date().toLocaleString("zh-TW", { hour12: false })
+      };
+    }
+
+    function buildReplyText(item) {
+      const lines = [
+        "Eagle-144 班聚意見回覆",
+        `姓名：${item.name || "未填"}`,
+        `參加人數：${item.familyCount || "未填"}`,
+        `6/6 午餐建議：${item.lunchDay1 || "未填"}`,
+        `6/7 午餐建議：${item.lunchDay2 || "未填"}`,
+        `可協助項目：${item.help.length ? item.help.join("、") : "未填"}`,
+        `建議準備：${item.shopping || "未填"}`,
+        `其他意見：${item.comment || "未填"}`
+      ];
+
+      return lines.join("\n");
+    }
+
+    function updatePreview() {
+      const item = getFormData();
+      replyPreview.textContent = buildReplyText(item);
+    }
+
+    function renderSavedList() {
+      const items = getFeedbackItems();
+
+      if (!items.length) {
+        savedList.innerHTML = '<div class="empty">目前這台裝置還沒有儲存任何意見。</div>';
+        return;
+      }
+
+      savedList.innerHTML = items.map((item, index) => `
+        <article class="saved-item">
+          <strong>${escapeHtml(index + 1)}. ${escapeHtml(item.name || "未填姓名")}｜${escapeHtml(item.createdAt)}</strong>
+          <p>${escapeHtml(buildReplyText(item))}</p>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    function downloadFeedback() {
+      const items = getFeedbackItems();
+      if (!items.length) {
+        showToast("目前沒有可下載的意見。");
+        return;
+      }
+
+      const text = items.map((item, index) => `#${index + 1}\n${buildReplyText(item)}\n填寫時間：${item.createdAt}`).join("\n\n---\n\n");
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "eagle-144-camp-feedback.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast("已下載意見整理檔。");
+    }
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("change", updatePreview);
+
+    saveBtn.addEventListener("click", () => {
+      const item = getFormData();
+
+      if (!item.name) {
+        showToast("請先填寫姓名。");
+        document.querySelector("#name").focus();
+        return;
+      }
+
+      const items = getFeedbackItems();
+      items.push(item);
+      setFeedbackItems(items);
+      renderSavedList();
+      showToast("已儲存在這台裝置。");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await copyText(replyPreview.textContent);
+        showToast("已複製回覆文字，可貼到 LINE 群組。");
+      } catch (error) {
+        showToast("複製失敗，請手動選取文字。");
+      }
+    });
+
+    downloadBtn.addEventListener("click", downloadFeedback);
+
+    clearBtn.addEventListener("click", () => {
+      const confirmed = window.confirm("確定要清除這台裝置已儲存的所有意見嗎？");
+      if (!confirmed) return;
+
+      localStorage.removeItem(STORAGE_KEY);
+      renderSavedList();
+      showToast("已清除本機意見。");
+    });
+
+    updatePreview();
+    renderSavedList();
+  </script>
+</body>
+</html>
