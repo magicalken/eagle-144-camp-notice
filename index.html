@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eagle-144 課程班聚公告討論版</title>
+  <title>Eagle-144 班聚公告討論版</title>
   <meta name="description" content="Eagle-144 2026/6/6-6/7 享聚山境露營區兩天一夜班聚公告討論版。">
   <meta name="theme-color" content="#1f8a70">
   <style>
@@ -430,6 +430,78 @@
       font-size: 14px;
     }
 
+    .purchase-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .purchase-table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+    }
+
+    .purchase-table th,
+    .purchase-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .purchase-table th {
+      background: #f1f7f3;
+      color: #2d3b36;
+      font-size: 14px;
+    }
+
+    .purchase-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .purchase-table .qty {
+      width: 120px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .claim-cell {
+      width: 170px;
+    }
+
+    .claim-input {
+      min-height: 38px;
+      padding: 7px 9px;
+      border: 1px solid #b8c8c0;
+      background: #fbfdfc;
+      font-size: 14px;
+    }
+
+    .provided-note {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #fff8e7;
+      color: #6d4a0f;
+      font-size: 14px;
+    }
+
+    .subsection-title {
+      margin: 22px 0 10px;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .claim-hint {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     .form-panel {
       margin-top: 18px;
       padding: 24px;
@@ -530,7 +602,7 @@
       font-size: 17px;
     }
 
-    .reply-card pre {
+    .reply-card textarea {
       margin: 0;
       padding: 12px;
       border-radius: 8px;
@@ -540,6 +612,7 @@
       word-break: break-word;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
+      min-height: 220px;
     }
 
     .saved-list {
@@ -687,7 +760,7 @@
       <section class="hero-main">
         <div class="hero-content">
           <p class="eyebrow">公告討論版｜尚未定案</p>
-          <h1>Eagle-144 課程班聚</h1>
+          <h1>Eagle-144 班聚</h1>
           <p class="lead">預計安排兩天一夜班聚，讓大家帶著家人與小孩一起出來走走、放電、吃飯聊天，也趁這個機會好好敘舊。</p>
         </div>
         <div class="hero-actions">
@@ -729,6 +802,7 @@
       <a href="#overview">基本資訊</a>
       <a href="#schedule">暫定行程</a>
       <a href="#activities">團康活動</a>
+      <a href="#purchase">採買認領</a>
       <a href="#todo">討論事項</a>
       <a href="#packing">攜帶物品</a>
       <a href="#feedback">留言意見</a>
@@ -754,7 +828,7 @@
           </article>
           <article class="info-card">
             <h3>餐食狀態</h3>
-            <p>6/6 晚餐與 6/7 早餐由營區提供；6/6 午餐與 6/7 午餐待討論。</p>
+            <p>6/6 中午先在埔里集合一起吃午餐，吃完再進營區；6/6 晚餐與 6/7 早餐由營區提供。</p>
           </article>
         </div>
       </section>
@@ -770,27 +844,31 @@
         <div class="timeline">
           <div class="day-title"><span>6/6</span>週六｜集結日</div>
           <div class="time-row">
-            <div class="time">10:00 起</div>
-            <div class="event"><strong>陸續抵達</strong><span>報到、放行李、確認帳篷位置、熟悉營區環境。</span></div>
+            <div class="time">11:30 左右</div>
+            <div class="event"><strong>埔里集合</strong><span>先在埔里集合，準備一起吃午餐；餐廳或集合點可再確認。</span></div>
           </div>
           <div class="time-row">
-            <div class="time">12:00–13:30</div>
-            <div class="event"><strong>午餐</strong><span>方式尚待討論：自理、共食、代訂便當或統一安排。</span></div>
+            <div class="time">11:30–13:00</div>
+            <div class="event"><strong>埔里午餐</strong><span>大家先一起吃飯，避免到營區後還要自己煮或臨時處理午餐。</span></div>
           </div>
           <div class="time-row">
-            <div class="time">14:00–15:15</div>
+            <div class="time">13:00–14:15</div>
+            <div class="event"><strong>前往營區、報到休整</strong><span>一起進營區，報到、放行李、確認帳篷位置、讓小孩熟悉環境。</span></div>
+          </div>
+          <div class="time-row">
+            <div class="time">14:30–15:20</div>
             <div class="event"><strong>團康活動一：運水接力</strong><span>兩人三腳升級版，適合大人小孩一起玩。</span></div>
           </div>
           <div class="time-row">
-            <div class="time">15:15–15:30</div>
+            <div class="time">15:20–15:35</div>
             <div class="event"><strong>中場休息</strong><span>擦乾換衣、補充水分。</span></div>
           </div>
           <div class="time-row">
-            <div class="time">15:30–16:30</div>
+            <div class="time">15:35–16:25</div>
             <div class="event"><strong>團康活動二：矇眼水球對決</strong><span>場外隊友用聲音導航，製造笑點與照片畫面。</span></div>
           </div>
           <div class="time-row">
-            <div class="time">16:30–18:30</div>
+            <div class="time">16:25–18:30</div>
             <div class="event"><strong>自由活動</strong><span>洗澡換衣、休息、陪孩子。</span></div>
           </div>
           <div class="time-row">
@@ -891,6 +969,132 @@
         </div>
       </section>
 
+      <section class="panel section" id="purchase">
+        <div class="section-head">
+          <div>
+            <h2>道具組採買／認領表</h2>
+            <p>以下是目前需要統一準備或購買的項目。請同學認領後，在最後一欄填上名字，或到下方留言區回覆「我要認領的項目」。</p>
+          </div>
+          <span class="badge">請同學認領</span>
+        </div>
+
+        <div class="purchase-wrap">
+          <table class="purchase-table">
+            <thead>
+              <tr>
+                <th>項目</th>
+                <th>數量</th>
+                <th>用途</th>
+                <th>備註</th>
+                <th>認領人</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>魔鬼氈綁腳帶</strong></td>
+                <td class="qty">8–12 條</td>
+                <td>兩人三腳運水接力</td>
+                <td>建議買魔鬼氈款，比繩子安全、好拆。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="魔鬼氈綁腳帶" aria-label="魔鬼氈綁腳帶認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>大瓶汽水</strong></td>
+                <td class="qty">2–4 瓶</td>
+                <td>運水接力容器</td>
+                <td>買最大瓶汽水，喝完後寶特瓶可當各隊集水瓶。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="大瓶汽水" aria-label="大瓶汽水認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>眼罩</strong></td>
+                <td class="qty">10 個</td>
+                <td>矇眼水球、猴子吃香蕉</td>
+                <td>可重複使用。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="眼罩" aria-label="眼罩認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>氣球／水球</strong></td>
+                <td class="qty">約 100 個</td>
+                <td>矇眼水球對決</td>
+                <td>買一般氣球或水球皆可。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="氣球／水球" aria-label="氣球或水球認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>打氣筒</strong></td>
+                <td class="qty">1–2 個</td>
+                <td>氣球充氣</td>
+                <td>若買水球，可視情況少買或不買。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="打氣筒" aria-label="打氣筒認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>香蕉</strong></td>
+                <td class="qty">2–3 串</td>
+                <td>猴子吃香蕉</td>
+                <td>約 30–40 根。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="香蕉" aria-label="香蕉認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>蛋糕</strong></td>
+                <td class="qty">1 個</td>
+                <td>慶生會</td>
+                <td>壽星目前 2 位。蛋糕盤、叉子、蠟燭買蛋糕時通常會附。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="蛋糕" aria-label="蛋糕認領人" placeholder="填姓名"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="provided-note">
+          <strong>不用額外購買：</strong>紙杯、備用毛巾、垃圾袋、水桶、椅子、冰箱由營區提供；宵夜炸物由營區提供；酒水飲料不統一購買，想喝特定飲料或酒類可自行攜帶。
+        </div>
+
+        <h3 class="subsection-title">現場工作認領</h3>
+        <p class="claim-hint">這一區保留活動當天最主要的分工。可以填姓名或 LINE 暱稱；多人一起負責時，可用逗號分開。</p>
+
+        <div class="purchase-wrap">
+          <table class="purchase-table">
+            <thead>
+              <tr>
+                <th>工作項目</th>
+                <th>需要人數</th>
+                <th>負責內容</th>
+                <th>備註</th>
+                <th>認領人</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>道具整理</strong></td>
+                <td class="qty">1–2 人</td>
+                <td>確認採買品項、活動前集中道具、活動後收回。</td>
+                <td>活動前後協助整理道具。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="工作-道具整理" aria-label="道具整理認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>道具組</strong></td>
+                <td class="qty">2–3 人</td>
+                <td>協助購買或準備魔鬼氈綁腳帶、眼罩、氣球、水球、打氣筒等。</td>
+                <td>可與上方採買認領表互相對照。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="工作-道具組" aria-label="道具組認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>拍照組</strong></td>
+                <td class="qty">1–2 人</td>
+                <td>拍團康、慶生、合照與自然互動畫面。</td>
+                <td>可一人拍照、一人錄短影片。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="工作-拍照組" aria-label="拍照組認領人" placeholder="填姓名"></td>
+              </tr>
+              <tr>
+                <td><strong>主持人</strong></td>
+                <td class="qty">1 人</td>
+                <td>帶活動流程、說明規則、控場與串接慶生橋段。</td>
+                <td>若已有人選，可直接填上名字。</td>
+                <td class="claim-cell"><input class="claim-input" data-claim="工作-主持人" aria-label="主持人認領人" placeholder="填姓名"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="panel section" id="todo">
         <div class="section-head">
           <div>
@@ -900,28 +1104,11 @@
         </div>
         <div class="grid">
           <article class="info-card">
-            <h3>餐食安排</h3>
+            <h3>6/6 中午午餐地點</h3>
             <ul>
-              <li>6/6 午餐：自理、共食、代訂便當或統一安排？</li>
-              <li>6/6 宵夜／下酒菜要不要準備？</li>
-              <li>6/7 午餐要一起吃，還是自由安排？</li>
-            </ul>
-          </article>
-          <article class="info-card">
-            <h3>飲料與酒類</h3>
-            <ul>
-              <li>礦泉水、茶、果汁、汽水</li>
-              <li>啤酒、紅酒、威士忌或其他酒類</li>
-              <li>冰塊、保冷箱</li>
-            </ul>
-          </article>
-          <article class="info-card">
-            <h3>分工</h3>
-            <ul>
-              <li>道具採買</li>
-              <li>拍照紀錄</li>
-              <li>慶生組</li>
-              <li>採買與費用分攤方式</li>
+              <li>11:30 左右先在埔里集合一起吃飯</li>
+              <li>午餐餐廳或集合點待確認</li>
+              <li>吃完飯再一起進營區</li>
             </ul>
           </article>
         </div>
@@ -960,13 +1147,13 @@
             <input id="familyCount" name="familyCount" placeholder="例如：2 大 1 小">
           </div>
           <div class="field">
-            <label for="lunchDay1">6/6 午餐建議</label>
+            <label for="lunchDay1">6/6 埔里午餐建議</label>
             <select id="lunchDay1" name="lunchDay1">
               <option value="還沒想法">還沒想法</option>
-              <option value="各自吃完再到">各自吃完再到</option>
-              <option value="統一代訂便當">統一代訂便當</option>
-              <option value="現場簡單共食">現場簡單共食</option>
-              <option value="每戶帶一點分享">每戶帶一點分享</option>
+              <option value="埔里市區餐廳一起吃">埔里市區餐廳一起吃</option>
+              <option value="找合菜餐廳">找合菜餐廳</option>
+              <option value="找簡單小吃或便當">找簡單小吃或便當</option>
+              <option value="我有推薦餐廳">我有推薦餐廳</option>
             </select>
           </div>
           <div class="field">
@@ -981,17 +1168,19 @@
           <div class="field full">
             <label>可以協助的項目</label>
             <div class="choices">
-              <label class="choice"><input type="checkbox" name="help" value="道具採買">道具採買</label>
-              <label class="choice"><input type="checkbox" name="help" value="飲料酒類採買">飲料酒類採買</label>
-              <label class="choice"><input type="checkbox" name="help" value="宵夜下酒菜">宵夜下酒菜</label>
-              <label class="choice"><input type="checkbox" name="help" value="拍照紀錄">拍照紀錄</label>
-              <label class="choice"><input type="checkbox" name="help" value="慶生蛋糕">慶生蛋糕</label>
-              <label class="choice"><input type="checkbox" name="help" value="費用整理">費用整理</label>
+              <label class="choice"><input type="checkbox" name="help" value="道具整理">道具整理</label>
+              <label class="choice"><input type="checkbox" name="help" value="道具組">道具組</label>
+              <label class="choice"><input type="checkbox" name="help" value="拍照組">拍照組</label>
+              <label class="choice"><input type="checkbox" name="help" value="主持人">主持人</label>
             </div>
           </div>
           <div class="field full">
-            <label for="shopping">建議準備的食物、飲料或酒</label>
-            <textarea id="shopping" name="shopping" placeholder="例如：啤酒一箱、冰塊、滷味、水果、小朋友點心..."></textarea>
+            <label for="claimItems">我要認領的採買項目</label>
+            <textarea id="claimItems" name="claimItems" placeholder="例如：我認領眼罩 10 個、打氣筒 1 個。"></textarea>
+          </div>
+          <div class="field full">
+            <label for="shopping">其他建議準備的物品</label>
+            <textarea id="shopping" name="shopping" placeholder="目前酒水飲料與宵夜不用統一買；若有其他建議可寫在這裡。"></textarea>
           </div>
           <div class="field full">
             <label for="comment">其他意見</label>
@@ -1009,7 +1198,7 @@
         <div class="output">
           <div class="reply-card">
             <h3>可貼到 LINE 群組的回覆文字</h3>
-            <pre id="replyPreview">請先填寫上方欄位，這裡會自動產生回覆文字。</pre>
+            <textarea id="replyPreview" aria-label="可貼到 LINE 群組的回覆文字">請先填寫上方欄位，這裡會自動產生回覆文字，也可以直接修改後再複製。</textarea>
           </div>
           <div>
             <h3>本機已儲存意見</h3>
@@ -1019,15 +1208,17 @@
       </section>
     </main>
 
-    <p class="footer">Eagle-144 課程班聚公告討論版｜本頁內容可再依同學意見調整</p>
+    <p class="footer">Eagle-144 班聚公告討論版｜本頁內容可再依同學意見調整</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const STORAGE_KEY = "eagle144CampFeedback";
+    const CLAIM_STORAGE_KEY = "eagle144CampClaims";
 
     const form = document.querySelector("#feedbackForm");
+    const claimInputs = document.querySelectorAll(".claim-input");
     const replyPreview = document.querySelector("#replyPreview");
     const savedList = document.querySelector("#savedList");
     const toast = document.querySelector("#toast");
@@ -1048,6 +1239,35 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     }
 
+    function getClaimItems() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAIM_STORAGE_KEY)) || {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function setClaimItems(items) {
+      localStorage.setItem(CLAIM_STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function loadClaimInputs() {
+      const claims = getClaimItems();
+      claimInputs.forEach((input) => {
+        input.value = claims[input.dataset.claim] || "";
+      });
+    }
+
+    function bindClaimInputs() {
+      claimInputs.forEach((input) => {
+        input.addEventListener("input", () => {
+          const claims = getClaimItems();
+          claims[input.dataset.claim] = input.value.trim();
+          setClaimItems(claims);
+        });
+      });
+    }
+
     function getFormData() {
       const data = new FormData(form);
       const help = data.getAll("help");
@@ -1058,6 +1278,7 @@
         lunchDay1: String(data.get("lunchDay1") || ""),
         lunchDay2: String(data.get("lunchDay2") || ""),
         help,
+        claimItems: String(data.get("claimItems") || "").trim(),
         shopping: String(data.get("shopping") || "").trim(),
         comment: String(data.get("comment") || "").trim(),
         createdAt: new Date().toLocaleString("zh-TW", { hour12: false })
@@ -1069,10 +1290,11 @@
         "Eagle-144 班聚意見回覆",
         `姓名：${item.name || "未填"}`,
         `參加人數：${item.familyCount || "未填"}`,
-        `6/6 午餐建議：${item.lunchDay1 || "未填"}`,
+        `6/6 埔里午餐建議：${item.lunchDay1 || "未填"}`,
         `6/7 午餐建議：${item.lunchDay2 || "未填"}`,
         `可協助項目：${item.help.length ? item.help.join("、") : "未填"}`,
-        `建議準備：${item.shopping || "未填"}`,
+        `認領採買：${item.claimItems || "未填"}`,
+        `其他建議準備：${item.shopping || "未填"}`,
         `其他意見：${item.comment || "未填"}`
       ];
 
@@ -1081,7 +1303,7 @@
 
     function updatePreview() {
       const item = getFormData();
-      replyPreview.textContent = buildReplyText(item);
+      replyPreview.value = buildReplyText(item);
     }
 
     function renderSavedList() {
@@ -1173,7 +1395,7 @@
 
     copyBtn.addEventListener("click", async () => {
       try {
-        await copyText(replyPreview.textContent);
+        await copyText(replyPreview.value);
         showToast("已複製回覆文字，可貼到 LINE 群組。");
       } catch (error) {
         showToast("複製失敗，請手動選取文字。");
@@ -1191,6 +1413,8 @@
       showToast("已清除本機意見。");
     });
 
+    loadClaimInputs();
+    bindClaimInputs();
     updatePreview();
     renderSavedList();
   </script>
