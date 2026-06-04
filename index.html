@@ -472,14 +472,6 @@
       width: 170px;
     }
 
-    .claim-input {
-      min-height: 38px;
-      padding: 7px 9px;
-      border: 1px solid #b8c8c0;
-      background: #fbfdfc;
-      font-size: 14px;
-    }
-
     .provided-note {
       margin-top: 14px;
       padding: 14px;
@@ -964,63 +956,63 @@
                 <td class="qty">10 個</td>
                 <td>兩人三腳運水接力</td>
                 <td>建議買魔鬼氈款，比繩子安全、好拆。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="魔鬼氈綁腳帶" aria-label="魔鬼氈綁腳帶認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>花花</strong></td>
               </tr>
               <tr>
                 <td><strong>大瓶汽水</strong></td>
                 <td class="qty">4 瓶</td>
                 <td>運水接力容器</td>
                 <td>買大罐汽水，喝完後寶特瓶可當集水瓶。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="大瓶汽水" aria-label="大瓶汽水認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>碩哥</strong></td>
               </tr>
               <tr>
                 <td><strong>眼罩</strong></td>
                 <td class="qty">10 個</td>
                 <td>猴子吃香蕉</td>
                 <td>第二個活動使用，可重複使用。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="眼罩" aria-label="眼罩認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>莘嬡</strong></td>
               </tr>
               <tr>
                 <td><strong>水球</strong></td>
                 <td class="qty">100 個</td>
                 <td>活動備用</td>
                 <td>保留水球採買，可作為團康橋段備用。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="水球" aria-label="水球認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>莘嬡</strong></td>
               </tr>
               <tr>
                 <td><strong>刮鬍泡</strong></td>
                 <td class="qty">2 罐</td>
                 <td>團康活動</td>
                 <td>活動效果與懲罰橋段可彈性使用。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="刮鬍泡" aria-label="刮鬍泡認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>建明</strong></td>
               </tr>
               <tr>
                 <td><strong>保鮮膜</strong></td>
                 <td class="qty">1–2 捲</td>
                 <td>團康活動</td>
                 <td>搭配活動橋段或現場臨時使用。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="保鮮膜" aria-label="保鮮膜認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>碩哥</strong></td>
               </tr>
               <tr>
                 <td><strong>麥克風</strong></td>
                 <td class="qty">1 支</td>
                 <td>主持與慶生</td>
                 <td>若營區或同學可借用，確認可用即可。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="麥克風" aria-label="麥克風認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>花花</strong></td>
               </tr>
               <tr>
                 <td><strong>香蕉</strong></td>
                 <td class="qty">3 串</td>
                 <td>猴子吃香蕉</td>
                 <td>第二個活動使用。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="香蕉" aria-label="香蕉認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>臻誼</strong></td>
               </tr>
               <tr>
                 <td><strong>蛋糕</strong></td>
                 <td class="qty">12 吋 1 個</td>
                 <td>慶生會</td>
                 <td>壽星目前 2 位。蛋糕盤、叉子、蠟燭買蛋糕時通常會附。</td>
-                <td class="claim-cell"><input class="claim-input" data-claim="蛋糕" aria-label="蛋糕認領人" placeholder="填姓名"></td>
+                <td class="claim-cell"><strong>容瑄</strong></td>
               </tr>
             </tbody>
           </table>
@@ -1055,44 +1047,5 @@
     <p class="footer">Eagle-144 班聚正式公告</p>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const CLAIM_STORAGE_KEY = "eagle144CampClaims";
-
-    const claimInputs = document.querySelectorAll(".claim-input");
-
-    function getClaimItems() {
-      try {
-        return JSON.parse(localStorage.getItem(CLAIM_STORAGE_KEY)) || {};
-      } catch (error) {
-        return {};
-      }
-    }
-
-    function setClaimItems(items) {
-      localStorage.setItem(CLAIM_STORAGE_KEY, JSON.stringify(items));
-    }
-
-    function loadClaimInputs() {
-      const claims = getClaimItems();
-      claimInputs.forEach((input) => {
-        input.value = claims[input.dataset.claim] || "";
-      });
-    }
-
-    function bindClaimInputs() {
-      claimInputs.forEach((input) => {
-        input.addEventListener("input", () => {
-          const claims = getClaimItems();
-          claims[input.dataset.claim] = input.value.trim();
-          setClaimItems(claims);
-        });
-      });
-    }
-
-    loadClaimInputs();
-    bindClaimInputs();
-  </script>
 </body>
 </html>
